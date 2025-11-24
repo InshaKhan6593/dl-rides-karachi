@@ -1,0 +1,12 @@
+extract_features:
+  h3:
+    resolution: 6 
+  ewma:
+    alpha: 0.4
+
+train:
+  model_name: GRU
+  units: 128
+  learning_rate: 0.00010880878298250268
+  batch_size: 64
+  epochs: 2

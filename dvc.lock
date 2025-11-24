@@ -1,0 +1,84 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python ./src/data/data_ingestion.py
+    deps:
+    - path: ./src/data/data_ingestion.py
+      hash: md5
+      md5: 661ad02f7433f7e870fb94015ad7e8c2
+      size: 3620
+  extract_features:
+    cmd: python ./src/features/extract_features.py
+    deps:
+    - path: ./data/interim/df_without_outliers.csv
+      hash: md5
+      md5: b5a5cb457f713bfaa4d433e8eb82601d
+      size: 1108313022
+    - path: ./src/features/extract_features.py
+      hash: md5
+      md5: fda4c92bb31bfa4bb8d2908e3ffe8815
+      size: 4849
+    params:
+      params.yaml:
+        extract_features.ewma.alpha: 0.4
+        extract_features.h3.resolution: 6
+    outs:
+    - path: ./data/processed/resampled_data.csv
+      hash: md5
+      md5: 2e0bdc29667aa992d4955498501adffa
+      size: 13147024
+  feature_processing:
+    cmd: python ./src/features/feature_processing.py
+    deps:
+    - path: ./data/processed/resampled_data.csv
+      hash: md5
+      md5: 2e0bdc29667aa992d4955498501adffa
+      size: 13147024
+    - path: ./src/features/feature_processing.py
+      hash: md5
+      md5: 31c165c77eead670ee986455b4ab8374
+      size: 2541
+    outs:
+    - path: ./data/processed/test.csv
+      hash: md5
+      md5: 32fa6df5561f206648c74bee0237e1cd
+      size: 52400537
+    - path: ./data/processed/train.csv
+      hash: md5
+      md5: fe2aabb556baf35dffb808dc410139e1
+      size: 101567309
+  train:
+    cmd: python ./src/models/train.py
+    deps:
+    - path: ./data/processed/train.csv
+      hash: md5
+      md5: fe2aabb556baf35dffb808dc410139e1
+      size: 101567309
+    - path: ./src/models/train.py
+      hash: md5
+      md5: 1f76abba1599f34f394533afba04233e
+      size: 7103
+    params:
+      params.yaml:
+        train.batch_size: 64
+        train.epochs: 2
+        train.learning_rate: 0.00010880878298250268
+        train.model_name: GRU
+        train.units: 128
+    outs:
+    - path: models/encoder.joblib
+      hash: md5
+      md5: 23f0133cfdf1e83fe27683b8527531d7
+      size: 6382
+    - path: models/model.keras
+      hash: md5
+      md5: bd58eff029e8b83d8dcb504e50658f0e
+      size: 1739848
+    - path: models/model_metadata.json
+      hash: md5
+      md5: 387a1ea999861cf9964695f861bf1f0c
+      size: 294
+    - path: models/training_history.json
+      hash: md5
+      md5: ccdaee4f287807104d9023ac7ebca9a5
+      size: 351
