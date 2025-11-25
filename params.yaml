@@ -5,8 +5,13 @@ extract_features:
     alpha: 0.4
 
 train:
-  model_name: GRU
-  units: 128
-  learning_rate: 0.00010880878298250268
-  batch_size: 64
-  epochs: 2
+  model_name: GRU_Medium_Balanced
+  gru_layers: 2
+  gru_units: [128, 64]
+  dense_layers: 2
+  dense_units: [64, 32]
+  dropout: 0.3
+  learning_rate: 0.0005
+  batch_size: 128
+  epochs: 100
+  loss_function: MAPE

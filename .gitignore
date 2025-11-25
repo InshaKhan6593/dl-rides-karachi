@@ -90,3 +90,5 @@ target/
 .mypy_cache/
 
 /venv
+/run_information.json
+/deployment_info.json

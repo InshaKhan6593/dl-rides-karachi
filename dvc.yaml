@@ -31,12 +31,38 @@ stages:
       - ./data/processed/train.csv
     params:
       - train.model_name
-      - train.units
+      - train.gru_layers
+      - train.gru_units
+      - train.dense_layers
+      - train.dense_units
+      - train.dropout
       - train.learning_rate
       - train.batch_size
       - train.epochs
+      - train.loss_function
     outs:
       - models/model.keras
       - models/encoder.joblib
       - models/training_history.json
       - models/model_metadata.json
+
+  evaluate:
+    cmd: python ./src/models/evaluate.py
+    deps:
+      - ./src/models/evaluate.py
+      - ./data/processed/test.csv
+      - ./data/processed/train.csv
+      - ./models/encoder.joblib
+      - ./models/model.keras
+      - ./models/model_metadata.json
+    outs:
+      - ./run_information.json
+
+  register_model:
+    cmd: python ./src/models/register_model.py
+    deps:
+      - ./src/models/register_model.py
+      - ./run_information.json
+      - ./models/model_metadata.json
+    outs:
+      - ./deployment_info.json
